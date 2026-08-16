@@ -1,0 +1,11 @@
+{
+  "name": "Astro Linux Build",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {},
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "curl -fsSL https://bun.sh/install | bash -s 'bun-v1.3.6' && export PATH=\"$HOME/.bun/bin:$PATH\" && cd packages/browseros-agent && cp .env.development.example .env.development && bun install && bun run dev:setup"
+}
